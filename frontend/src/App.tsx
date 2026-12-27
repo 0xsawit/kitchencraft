@@ -19,13 +19,17 @@ const Profile = lazy(() => import("./pages/Profile"));
 const Recipe = lazy(() => import("./pages/Recipe"));
 const Search = lazy(() => import("./pages/Search"));
 const User = lazy(() => import("./pages/User"));
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
+const AdminRoute = lazy(() => import("./components/admin/AdminRoute"));
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
 
 function App() {
   const { pathname } = useLocation();
   const showNavFoot =
     pathname !== "/profile/edit" &&
     pathname !== "/recipe/input" &&
-    !pathname.startsWith("/recipe/edit/");
+    !pathname.startsWith("/recipe/edit/") &&
+    !pathname.startsWith("/admin");
 
   return (
     <UserContextProvider>
@@ -45,6 +49,19 @@ function App() {
             <Route path="/user/:username" element={<User />} />
             <Route path="/profile/edit" element={<EditProfile />} />
             <Route path="/profile/:username" element={<Profile />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin" element={<AdminRoute />}>
+              <Route element={<AdminLayout />}>
+                <Route
+                  index
+                  element={
+                    <div className="text-primary text-sm">
+                      Memuat panel admin...
+                    </div>
+                  }
+                />
+              </Route>
+            </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
