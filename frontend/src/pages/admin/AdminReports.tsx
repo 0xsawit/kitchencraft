@@ -242,7 +242,7 @@ export default function AdminReports() {
                             </span>
                           )}
                         </td>
-                        <td className="px-5 py-3.5">
+                        <td className="px-5 py-3.5 whitespace-nowrap">
                           {report.user ? (
                             <div>
                               <p className="text-primary font-medium">
@@ -278,13 +278,13 @@ export default function AdminReports() {
                         <td className="px-5 py-3.5 whitespace-nowrap text-gray-500">
                           {formatAdminDate(report.createdAt)}
                         </td>
-                        <td className="px-5 py-3.5">
+                        <td className="px-5 py-3.5 whitespace-nowrap">
                           <div className="flex items-center justify-end gap-2">
                             {report.recipe && (
                               <>
                                 <Link
                                   to={`/admin/recipes/${report.recipe._id}`}
-                                  className="border-primary text-primary hover:bg-primary hover:text-bg rounded-full border px-3.5 py-1 text-xs font-medium transition-colors"
+                                  className="border-primary text-primary hover:bg-primary hover:text-bg rounded-full border px-3.5 py-1 text-xs font-medium whitespace-nowrap transition-colors"
                                 >
                                   Tinjau
                                 </Link>
@@ -296,7 +296,7 @@ export default function AdminReports() {
                                       title: report.recipe!.title,
                                     })
                                   }
-                                  className="border-accent-1/30 text-accent-1 hover:bg-accent-1 hover:text-bg rounded-full border px-3.5 py-1 text-xs font-medium transition-colors"
+                                  className="border-accent-1/30 text-accent-1 hover:bg-accent-1 hover:text-bg rounded-full border px-3.5 py-1 text-xs font-medium whitespace-nowrap transition-colors"
                                 >
                                   Hapus Resep
                                 </button>
