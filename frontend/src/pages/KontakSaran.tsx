@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import toast from "react-hot-toast";
 import { Link } from "react-router";
 
 const KontakSaran = () => {
@@ -13,6 +14,11 @@ const KontakSaran = () => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!saran.email.trim() || !saran.pesan.trim()) {
+      toast.error("Mohon lengkapi email dan saran Anda");
+      return;
+    }
+    toast.success("Terima kasih! Saran Anda telah diterima.");
     setSaran({ email: "", pesan: "" });
   };
   return (
@@ -74,23 +80,27 @@ const KontakSaran = () => {
         </h2>
         <form className="mt-5" id="saran" onSubmit={handleSubmit}>
           <div className="flex items-center gap-5">
-            <p>Email</p>
+            <label htmlFor="saran-email">Email</label>
             <input
+              id="saran-email"
               type="email"
               name="email"
               value={saran.email}
               onChange={handleChange}
+              required
               className="w-full rounded-md border-2 px-6 py-2"
               placeholder="me@email.com"
             />
           </div>
           <div className="flex items-center gap-5">
-            <p>Saran</p>
+            <label htmlFor="saran-pesan">Saran</label>
             <input
+              id="saran-pesan"
               type="text"
               name="pesan"
               value={saran.pesan}
               onChange={handleChange}
+              required
               className="mt-2 w-full rounded-md border-2 px-6 py-2"
               placeholder="Saran saya adalah"
             />

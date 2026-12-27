@@ -1,6 +1,13 @@
-import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import { toast } from "react-hot-toast";
 import ImageForm from "../components/common/ImageForm";
+import LoadingOverlay from "../components/common/LoadingOverlay";
 import BlankImage from "../assets/blank_profile.webp";
 import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router";
@@ -10,7 +17,8 @@ import type { UserResponse } from "../types/api";
 
 const EditProfile = () => {
   const navigate = useNavigate();
-  const { user } = useUser();
+  const { isLogged, user } = useUser();
+  const imageInputRef = useRef<HTMLInputElement>(null);
   const [inputs, setInputs] = useState({
     image: "",
     fullName: "",
@@ -26,14 +34,18 @@ const EditProfile = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (isLogged === null) return;
+    if (!isLogged || !user) {
+      navigate("/", { replace: true });
+      return;
+    }
+
+    let cancelled = false;
     const fetchUser = async () => {
-      if (!user) {
-        navigate("/", { replace: true });
-        return;
-      }
       try {
         setLoading(true);
         const data = await api.get<UserResponse>(`/users/${user.username}`);
+        if (cancelled) return;
         setInputs((current) => ({
           ...current,
           image: data.user.image || "",
@@ -44,14 +56,19 @@ const EditProfile = () => {
           bio: data.user.bio || "",
         }));
       } catch {
+        if (cancelled) return;
         toast.error("Gagal memuat profil");
         navigate("/", { replace: true });
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
     void fetchUser();
-  }, [navigate, user]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isLogged, navigate, user]);
 
   const changeHandler = (
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -87,14 +104,7 @@ const EditProfile = () => {
 
   return (
     <>
-      {loading && (
-        <div className="bg-primary/50 fixed top-1/2 left-1/2 z-50 flex h-svh w-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-          <div className="bg-bg flex h-40 w-40 flex-col items-center justify-center gap-2 rounded-sm font-medium">
-            <Icon icon="svg-spinners:180-ring-with-bg" width={40} />
-            <h1>Loading...</h1>
-          </div>
-        </div>
-      )}
+      {loading && <LoadingOverlay />}
       <main className="mx-auto max-w-[720px] px-4 pb-10">
         <header className="flex h-16 w-full items-center justify-between">
           <button
@@ -112,6 +122,7 @@ const EditProfile = () => {
         <hr className="border-gray-300" />
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
           <ImageForm
+            ref={imageInputRef}
             id="user-image"
             name="user-image"
             onChange={(file, url) => {
@@ -120,17 +131,15 @@ const EditProfile = () => {
           />
           <div className="flex items-center gap-4">
             <img
-              className="aspect-square w-28 cursor-pointer rounded-full bg-gray-300"
+              className="aspect-square w-28 cursor-pointer rounded-full bg-gray-300 object-cover"
               src={image.url ? image.url : inputs.image || BlankImage}
               alt="Profile picture"
-              onClick={() => document.getElementById("user-image")?.click()}
+              onClick={() => imageInputRef.current?.click()}
             />
             <div className="flex flex-col items-start gap-1">
               <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById("user-image")?.click();
-                }}
+                type="button"
+                onClick={() => imageInputRef.current?.click()}
                 className="text-accent-1 font-medium underline underline-offset-4"
               >
                 Unggah Gambar

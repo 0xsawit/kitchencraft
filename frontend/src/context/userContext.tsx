@@ -49,8 +49,29 @@ export function UserContextProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshSession();
-  }, [refreshSession]);
+    let cancelled = false;
+    api
+      .get<{ user: SessionUser }>("/auth")
+      .then((data) => {
+        if (cancelled) return;
+        setIsLogged(true);
+        setUser(data.user);
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setIsLogged(false);
+        setUser(null);
+        if (!(error instanceof ApiError) || error.status !== 401) {
+          toast.error(
+            getErrorMessage(error, "Tidak dapat terhubung ke server"),
+          );
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const value = useMemo(
     () => ({ user, setUser, isLogged, setIsLogged, refreshSession }),

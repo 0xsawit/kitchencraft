@@ -43,10 +43,11 @@ export default function BannerCarousel({
 
   useEffect(() => {
     if (!emblaApi) return;
-    syncCarouselState();
+    const frameId = window.requestAnimationFrame(syncCarouselState);
     emblaApi.on("select", syncCarouselState);
     emblaApi.on("reInit", syncCarouselState);
     return () => {
+      window.cancelAnimationFrame(frameId);
       emblaApi.off("select", syncCarouselState);
       emblaApi.off("reInit", syncCarouselState);
     };
