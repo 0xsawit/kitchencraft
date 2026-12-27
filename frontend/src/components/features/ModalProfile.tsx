@@ -1,4 +1,3 @@
-import { Icon } from "@iconify/react";
 import {
   createContext,
   useContext,
@@ -13,6 +12,7 @@ import { useNavigate } from "react-router";
 import { useUser } from "../../context/userContext";
 import { logoutAdmin } from "../../services/adminApi";
 import { api, getErrorMessage } from "../../services/api";
+import LoadingOverlay from "../common/LoadingOverlay";
 
 interface ModalProfileContextValue {
   toggle: boolean;
@@ -133,14 +133,7 @@ function ModalProfileProvider({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-      {loading && (
-        <div className="bg-primary/50 fixed top-1/2 left-1/2 z-50 flex h-svh w-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-          <div className="bg-bg flex h-40 w-40 flex-col items-center justify-center gap-2 rounded-sm font-medium">
-            <Icon icon="svg-spinners:180-ring-with-bg" width={40} />
-            <h1>Loading...</h1>
-          </div>
-        </div>
-      )}
+      {loading && <LoadingOverlay />}
     </ModalProfileContext.Provider>
   );
 }
