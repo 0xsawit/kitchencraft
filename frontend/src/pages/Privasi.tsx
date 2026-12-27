@@ -14,7 +14,7 @@ const Privasi = () => {
       </h2>
       <div className="flex flex-col">
         <p className="text-justify text-[10px] md:text-[14px]">
-          SKami di Kitchen Craft menghargai privasi Anda dan berkomitmen untuk
+          Kami di Kitchen Craft menghargai privasi Anda dan berkomitmen untuk
           melindungi data pribadi yang Anda berikan kepada kami. Kebijakan
           Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan,
           mengungkapkan, dan melindungi informasi pribadi Anda saat Anda
@@ -87,9 +87,9 @@ const Privasi = () => {
             atau properti kami dan pengguna lain.
           </li>
           <li>
-            - <span className="font-semibold">Transfer Bisnis</span>:
-            Mengirimkan pemberitahuan, pembaruan, dan informasi terkait akun
-            Anda.
+            - <span className="font-semibold">Transfer Bisnis</span>: Dalam hal
+            penggabungan, akuisisi, atau penjualan aset, informasi pribadi Anda
+            dapat dialihkan sebagai bagian dari transaksi tersebut.
           </li>
         </ul>
         <br />
