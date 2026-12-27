@@ -187,11 +187,9 @@ function FormTambahan({
 
   const handleCheckboxChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, checked } = event.target;
-    setCheckedCategories((current) => {
-      const next = { ...current, [name]: checked };
-      getCategory(Object.keys(next).filter((category) => next[category]));
-      return next;
-    });
+    const next = { ...checkedCategories, [name]: checked };
+    setCheckedCategories(next);
+    getCategory(Object.keys(next).filter((category) => next[category]));
   };
 
   return (

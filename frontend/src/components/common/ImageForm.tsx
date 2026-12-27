@@ -1,4 +1,4 @@
-import { useEffect, useState, type InputHTMLAttributes } from "react";
+import type { ChangeEvent, InputHTMLAttributes, Ref } from "react";
 
 interface ImageFormProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -6,6 +6,7 @@ interface ImageFormProps extends Omit<
 > {
   id: string;
   label?: string;
+  ref?: Ref<HTMLInputElement>;
   onChange: (file: File | null, previewUrl: string | null) => void;
 }
 
@@ -13,29 +14,22 @@ export default function ImageForm({
   id,
   name,
   label,
+  ref,
   onChange,
   ...props
 }: ImageFormProps) {
-  const [selectedImage, setSelectedImage] = useState<File | null>(null);
-  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    onChange(selectedImage, imagePreviewUrl);
-  }, [imagePreviewUrl, onChange, selectedImage]);
-
-  const handleImageChange: InputHTMLAttributes<HTMLInputElement>["onChange"] = (
-    event,
-  ) => {
+  const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
     if (!file) return;
-    setSelectedImage(file);
+
     const reader = new FileReader();
     reader.onloadend = () => {
-      setImagePreviewUrl(
-        typeof reader.result === "string" ? reader.result : null,
-      );
+      const previewUrl =
+        typeof reader.result === "string" ? reader.result : null;
+      onChange(file, previewUrl);
     };
     reader.readAsDataURL(file);
+    event.currentTarget.value = "";
   };
 
   return (
@@ -47,6 +41,7 @@ export default function ImageForm({
       )}
       <input
         {...props}
+        ref={ref}
         id={id}
         name={name}
         type="file"

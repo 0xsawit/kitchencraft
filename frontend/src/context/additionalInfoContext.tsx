@@ -2,6 +2,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
@@ -47,8 +48,13 @@ export function AdditionalInfoProvider({ children }: { children: ReactNode }) {
     void fetchAdditionalInfo();
   }, []);
 
+  const value = useMemo(
+    () => ({ additionalInfo, loading }),
+    [additionalInfo, loading],
+  );
+
   return (
-    <AdditionalInfoContext.Provider value={{ additionalInfo, loading }}>
+    <AdditionalInfoContext.Provider value={value}>
       {children}
     </AdditionalInfoContext.Provider>
   );
