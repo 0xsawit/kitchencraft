@@ -11,6 +11,7 @@ import {
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../context/userContext";
+import { logoutAdmin } from "../../services/adminApi";
 import { api, getErrorMessage } from "../../services/api";
 
 interface ModalProfileContextValue {
@@ -37,10 +38,16 @@ function ModalProfileProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(false);
   const value = useMemo(() => ({ toggle, setToggle }), [toggle]);
 
+  const isAdmin = user?.role === "admin";
+
   const logout = async () => {
     try {
       setLoading(true);
-      await api.post("/auth/logout");
+      if (isAdmin) {
+        await logoutAdmin();
+      } else {
+        await api.post("/auth/logout");
+      }
       toast.success("Berhasil Logout");
       setIsLogged(false);
       setUser(null);
@@ -63,38 +70,59 @@ function ModalProfileProvider({ children }: { children: ReactNode }) {
           className="mx-auto mt-20 h-7 min-w-[360px] px-10 select-none lg:max-w-[1080px] lg:px-0"
           onClick={(event) => event.stopPropagation()}
         >
-          <div className="bg-bg ml-auto flex h-fit w-36 flex-col items-start gap-2 rounded-md border p-5 shadow-sm">
-            <button
-              type="button"
-              onClick={() => {
-                if (user) navigate(`/profile/${user.username}`);
-                setToggle(false);
-              }}
-              className="text-primary hover:text-primary/60 flex w-full justify-start"
-            >
-              Resep
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (user) navigate(`/profile/${user.username}?tab=saved`);
-                setToggle(false);
-              }}
-              className="text-primary hover:text-primary/60 flex w-full justify-start"
-            >
-              Disimpan
-            </button>
-            <hr className="border-primary/20 w-full border" />
-            <button
-              type="button"
-              onClick={() => {
-                navigate("/profile/edit");
-                setToggle(false);
-              }}
-              className="text-primary hover:text-primary/60 flex w-full justify-start"
-            >
-              Pengaturan
-            </button>
+          <div className="bg-bg ml-auto flex h-fit w-44 flex-col items-start gap-2 rounded-md border p-5 shadow-sm">
+            {isAdmin ? (
+              <>
+                <p className="text-xs font-medium text-gray-500">
+                  Admin (@{user?.username})
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate("/admin");
+                    setToggle(false);
+                  }}
+                  className="text-primary hover:text-primary/60 flex w-full justify-start font-medium"
+                >
+                  Dashboard Admin
+                </button>
+                <hr className="border-primary/20 w-full border" />
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (user) navigate(`/profile/${user.username}`);
+                    setToggle(false);
+                  }}
+                  className="text-primary hover:text-primary/60 flex w-full justify-start"
+                >
+                  Resep
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (user) navigate(`/profile/${user.username}?tab=saved`);
+                    setToggle(false);
+                  }}
+                  className="text-primary hover:text-primary/60 flex w-full justify-start"
+                >
+                  Disimpan
+                </button>
+                <hr className="border-primary/20 w-full border" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate("/profile/edit");
+                    setToggle(false);
+                  }}
+                  className="text-primary hover:text-primary/60 flex w-full justify-start"
+                >
+                  Pengaturan
+                </button>
+              </>
+            )}
             <button
               type="button"
               className="text-accent-1 hover:text-accent-1/60 flex w-full justify-start"

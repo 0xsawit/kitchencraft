@@ -305,9 +305,14 @@ function Profile() {
   const { toggle, setToggle } = useModalProfile();
   const { user, isLogged } = useUser();
   const [profile, setProfile] = useState<UserProfile | null>(null);
+  const isAdmin = user?.role === "admin";
+
   useEffect(() => {
     const getUser = async () => {
-      if (!user) return;
+      if (!user || user.role === "admin") {
+        setProfile(null);
+        return;
+      }
       try {
         const response = await api.get<UserResponse>(`/users/${user.username}`);
         setProfile(response.user);
@@ -320,12 +325,23 @@ function Profile() {
 
   return (
     <div className="flex w-fit min-w-fit cursor-pointer items-center gap-1 lg:ml-3">
-      <img
-        src={profile?.image || BlankProfile}
-        alt="Profile"
-        className="aspect-square w-10 rounded-full bg-slate-300 object-cover sm:w-11"
-        onClick={() => setToggle(!toggle)}
-      />
+      {isAdmin ? (
+        <button
+          type="button"
+          aria-label="Menu Admin"
+          onClick={() => setToggle(!toggle)}
+          className="bg-primary text-bg flex aspect-square w-10 items-center justify-center rounded-full shadow-xs sm:w-11"
+        >
+          <Icon icon="mdi:shield-account" width={22} />
+        </button>
+      ) : (
+        <img
+          src={profile?.image || BlankProfile}
+          alt="Profile"
+          className="aspect-square w-10 rounded-full bg-slate-300 object-cover sm:w-11"
+          onClick={() => setToggle(!toggle)}
+        />
+      )}
 
       <div
         className={"text-primary hover:text-accent-1 hidden text-lg sm:flex"}
