@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import Card from "../components/common/Card";
 import CategoryCard from "../components/common/CategoryCard";
-import { useDraggable } from "react-use-draggable-scroll";
+import { useDragScroll } from "../hooks/useDragScroll";
 import { api } from "../services/api";
 import RoundedButton from "../components/common/RoundedButton";
 import { useAdditionalInfo } from "../context/additionalInfoContext";
@@ -135,8 +135,8 @@ function PopularSection() {
 function CategorySection() {
   const navigate = useNavigate();
   const urlSearchParams = new URLSearchParams(useLocation().search);
-  const ref = useRef<HTMLDivElement>(null!);
-  const { events } = useDraggable(ref);
+  const ref = useRef<HTMLDivElement>(null);
+  const { events } = useDragScroll(ref);
   const { additionalInfo, loading } = useAdditionalInfo();
   const kategori = additionalInfo?.kategori ?? [];
 
