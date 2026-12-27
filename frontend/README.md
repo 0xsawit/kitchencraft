@@ -4,24 +4,24 @@ Frontend Kitchen Craft dibangun dengan React 19, TypeScript, Vite 8, Tailwind CS
 
 ## Menjalankan aplikasi
 
-Gunakan Node.js `^20.19.0` atau `>=22.12.0`, lalu jalankan:
+Gunakan [Bun](https://bun.sh) `>=1.3.0` (atau Node.js `>=22.12.0`), lalu jalankan:
 
 ```bash
-npm install
+bun install
 cp .env.example .env
-npm run dev
+bun run dev
 ```
 
 `VITE_BASE_URL` harus menunjuk ke root API tanpa garis miring di akhir. Jika variabel ini tidak diisi, aplikasi menggunakan API produksi Kitchen Craft.
 
 ## Perintah
 
-- `npm run dev` — menjalankan development server.
-- `npm run typecheck` — memeriksa tipe TypeScript tanpa menghasilkan file.
-- `npm run lint` — menjalankan ESLint dengan toleransi nol terhadap warning.
-- `npm run format:check` — memeriksa format source dan konfigurasi.
-- `npm run build` — membuat production build di `dist/`.
-- `npm run preview` — melihat production build secara lokal.
+- `bun run dev` — menjalankan development server.
+- `bun run typecheck` — memeriksa tipe TypeScript tanpa menghasilkan file.
+- `bun run lint` — menjalankan ESLint dengan toleransi nol terhadap warning.
+- `bun run format:check` — memeriksa format source dan konfigurasi.
+- `bun run build` — membuat production build di `dist/`.
+- `bun run preview` — melihat production build secara lokal.
 
 ## Struktur utama
 
