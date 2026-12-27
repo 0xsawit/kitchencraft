@@ -9,7 +9,7 @@
         "embla-carousel-autoplay": "^8.6.0",
         "embla-carousel-react": "^8.6.0",
         "flowbite-react": "^0.12.17",
-        "hamburger-react": "^2.5.2",
+        "hamburger-react": "^3.0.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-hot-toast": "^2.6.1",
@@ -390,7 +390,7 @@
 
     "graceful-fs": ["graceful-fs@4.2.12", "", {}, "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw=="],
 
-    "hamburger-react": ["hamburger-react@2.5.2", "", { "peerDependencies": { "react": "^16.8 || ^17 || ^18 || ^19" } }, "sha512-xsv/I7wQX1RDaulDnvMVCXMMRXnkwnUnkE8seD5eNVZJ4nIrjtK5LLA20l5x/pJ+mPWOzlFxW32VJ86Gbo2Njw=="],
+    "hamburger-react": ["hamburger-react@3.0.0", "", { "peerDependencies": { "react": "^16.8 || ^17 || ^18 || ^19" } }, "sha512-9gFqB2iZOWgkd6xn8nWuQcob9rsr9DZe48Bl5/viV3V0XakVrlJSPNd5/ocw2Mr5HuPGzd1awbc3qmTN4u+CMg=="],
 
     "hashery": ["hashery@3.0.6", "", { "dependencies": { "hookified": "^3.1.0" } }, "sha512-o5cIFPKDvcNbz8gjVfiguXhjnByXuEPLT3c39hsxD59sLA/6odMTRQNT2DFskAo/i8URfwLZfnqJG1xjVCBi+Q=="],
 
