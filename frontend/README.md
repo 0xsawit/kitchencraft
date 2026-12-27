@@ -1,6 +1,6 @@
 # Kitchen Craft Frontend
 
-Frontend Kitchen Craft dibangun dengan React 19, TypeScript, Vite 8, Tailwind CSS 4, React Router 7, dan Flowbite React.
+Frontend Kitchen Craft dibangun dengan React 19, TypeScript, Vite 8, Tailwind CSS 4, React Router 8, dan Flowbite React.
 
 ## Menjalankan aplikasi
 

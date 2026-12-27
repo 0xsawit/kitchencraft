@@ -1,7 +1,7 @@
 import { useState, type MouseEvent } from "react";
 import { Icon } from "@iconify/react";
 import BlankProfile from "../../assets/blank_profile.webp";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Modal, ModalBody, ModalHeader } from "flowbite-react";
 import toast from "react-hot-toast";
 import { api } from "../../services/api";

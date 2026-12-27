@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router";
 import { Icon } from "@iconify/react";
 import Hamburger from "hamburger-react";
 import { toast } from "react-hot-toast";

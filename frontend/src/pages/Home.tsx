@@ -5,7 +5,7 @@ import { useDraggable } from "react-use-draggable-scroll";
 import { api } from "../services/api";
 import RoundedButton from "../components/common/RoundedButton";
 import { useAdditionalInfo } from "../context/additionalInfoContext";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router";
 import toast from "react-hot-toast";
 import "react-responsive-carousel/lib/styles/carousel.min.css"; // import stylesheet
 import { Carousel } from "react-responsive-carousel";

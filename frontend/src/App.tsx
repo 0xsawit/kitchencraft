@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router";
 import { Toaster } from "react-hot-toast";
 import { UserContextProvider } from "./context/userContext";
 import { AdditionalInfoProvider } from "./context/additionalInfoContext";
