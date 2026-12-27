@@ -85,3 +85,61 @@ export interface UserResponse {
 export interface RecipeResponse {
   recipe: Recipe;
 }
+
+export interface AdminUser extends UserProfile {
+  _id: string;
+  email: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface AdminRecipe {
+  _id: string;
+  author: string;
+  title: string;
+  image: string;
+  description: string;
+  totalTime: string;
+  video: string;
+  ingredients: string[];
+  steps: RecipeStep[];
+  categories: string[];
+  likeCount: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface AdminRecipeDetailResponse {
+  recipe: AdminRecipe;
+  nutrition: Nutrition | null;
+}
+
+export interface AdminReport {
+  _id: string;
+  recipe: {
+    _id: string;
+    title: string;
+    image: string;
+    author: string;
+  } | null;
+  user: {
+    _id: string;
+    username: string;
+    fullName: string;
+  } | null;
+  reason: string;
+  description: string;
+  status: "open" | "resolved" | "dismissed";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminReportsResponse {
+  reports: AdminReport[];
+}
+
+export interface AdminLoginResponse {
+  id: string;
+  username: string;
+  token: string;
+}
