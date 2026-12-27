@@ -7,8 +7,9 @@ import RoundedButton from "../components/common/RoundedButton";
 import { useAdditionalInfo } from "../context/additionalInfoContext";
 import { useNavigate, useLocation } from "react-router";
 import toast from "react-hot-toast";
-import "react-responsive-carousel/lib/styles/carousel.min.css"; // import stylesheet
-import { Carousel } from "react-responsive-carousel";
+import BannerCarousel, {
+  type BannerItem,
+} from "../components/common/BannerCarousel";
 import Banner1 from "../assets/banner/10.png";
 import Banner2 from "../assets/banner/11.png";
 import Banner3 from "../assets/banner/5.png";
@@ -17,6 +18,15 @@ import Banner5 from "../assets/banner/3.png";
 import Banner6 from "../assets/banner/2.png";
 import type { Recipe, RecipesResponse } from "../types/api";
 
+const HOME_BANNERS: BannerItem[] = [
+  { src: Banner1, alt: "Banner Kitchen Craft 1" },
+  { src: Banner2, alt: "Banner Kitchen Craft 2" },
+  { src: Banner3, alt: "Banner Kitchen Craft 3" },
+  { src: Banner4, alt: "Banner Kitchen Craft 4" },
+  { src: Banner5, alt: "Banner Kitchen Craft 5" },
+  { src: Banner6, alt: "Banner Kitchen Craft 6" },
+];
+
 export default function Home() {
   const navigate = useNavigate();
 
@@ -24,120 +34,7 @@ export default function Home() {
     <main className="mx-auto my-24 w-full max-w-[1080px] min-w-[360px] px-5 py-1 lg:mx-auto lg:px-0">
       {/* Banner */}
       <section id="banner" className="mx-auto my-6 w-full overflow-hidden">
-        {/* Mobile */}
-        <Carousel
-          showThumbs={false}
-          infiniteLoop={true}
-          useKeyboardArrows={true}
-          autoPlay={true}
-          interval={5000}
-          showStatus={false}
-          swipeable={true}
-          className="select-none md:hidden"
-        >
-          <div className="overflow-hidden rounded-lg shadow-md">
-            <img
-              className="aspect-video w-full object-cover"
-              src={Banner1}
-              alt="Image 1"
-            />
-          </div>
-          <div className="overflow-hidden rounded-lg shadow-md">
-            <img
-              className="aspect-video w-full object-cover"
-              src={Banner2}
-              alt="Image 1"
-            />
-          </div>
-          <div className="overflow-hidden rounded-lg shadow-md">
-            <img
-              className="aspect-video w-full object-cover"
-              src={Banner3}
-              alt="Image 1"
-            />
-          </div>
-          <div className="overflow-hidden rounded-lg shadow-md">
-            <img
-              className="aspect-video w-full object-cover"
-              src={Banner4}
-              alt="Image 1"
-            />
-          </div>
-          <div className="overflow-hidden rounded-lg shadow-md">
-            <img
-              className="aspect-video w-full object-cover"
-              src={Banner5}
-              alt="Image 1"
-            />
-          </div>
-          <div className="overflow-hidden rounded-lg shadow-md">
-            <img
-              className="aspect-video w-full object-cover"
-              src={Banner6}
-              alt="Image 1"
-            />
-          </div>
-        </Carousel>
-        {/* Desktop */}
-        <Carousel
-          showThumbs={false}
-          infiniteLoop={true}
-          useKeyboardArrows={true}
-          autoPlay={true}
-          interval={5000}
-          showStatus={false}
-          swipeable={true}
-          className="hidden select-none md:block"
-        >
-          <div className="hidden gap-3 md:flex">
-            <div className="flex-1 overflow-hidden rounded-lg shadow-md">
-              <img
-                className="aspect-video w-full object-cover"
-                src={Banner1}
-                alt="Image 1"
-              />
-            </div>
-            <div className="flex-1 overflow-hidden rounded-lg shadow-md">
-              <img
-                className="aspect-video w-full object-cover"
-                src={Banner2}
-                alt="Image 1"
-              />
-            </div>
-          </div>
-          <div className="hidden gap-3 md:flex">
-            <div className="flex-1 overflow-hidden rounded-lg shadow-md">
-              <img
-                className="aspect-video w-full object-cover"
-                src={Banner3}
-                alt="Image 1"
-              />
-            </div>
-            <div className="flex-1 overflow-hidden rounded-lg shadow-md">
-              <img
-                className="aspect-video w-full object-cover"
-                src={Banner4}
-                alt="Image 1"
-              />
-            </div>
-          </div>
-          <div className="hidden gap-3 md:flex">
-            <div className="flex-1 overflow-hidden rounded-lg shadow-md">
-              <img
-                className="aspect-video w-full object-cover"
-                src={Banner5}
-                alt="Image 1"
-              />
-            </div>
-            <div className="flex-1 overflow-hidden rounded-lg shadow-md">
-              <img
-                className="aspect-video w-full object-cover"
-                src={Banner6}
-                alt="Image 1"
-              />
-            </div>
-          </div>
-        </Carousel>
+        <BannerCarousel banners={HOME_BANNERS} />
       </section>
 
       {/* SECTION Terpopuler */}
