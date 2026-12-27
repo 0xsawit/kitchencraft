@@ -4,6 +4,7 @@ import { Icon } from "@iconify/react";
 import { Label, TextInput } from "flowbite-react";
 import { toast } from "react-hot-toast";
 import Logo from "/kitchen-craft-logo.svg";
+import LoadingOverlay from "../../components/common/LoadingOverlay";
 import RoundedButton from "../../components/common/RoundedButton";
 import { useUser } from "../../context/userContext";
 import { loginAdmin } from "../../services/adminApi";
@@ -57,14 +58,7 @@ export default function AdminLogin() {
 
   return (
     <main className="bg-bg flex min-h-svh flex-col items-center justify-center px-5 py-10">
-      {loading && (
-        <div className="bg-primary/50 fixed inset-0 z-50 flex items-center justify-center">
-          <div className="bg-bg flex h-40 w-40 flex-col items-center justify-center gap-2 rounded-sm font-medium">
-            <Icon icon="svg-spinners:180-ring-with-bg" width={40} />
-            <h1>Loading...</h1>
-          </div>
-        </div>
-      )}
+      {loading && <LoadingOverlay />}
 
       <div className="w-full max-w-md rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
