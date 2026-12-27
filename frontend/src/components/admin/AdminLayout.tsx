@@ -28,6 +28,11 @@ const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     to: "/admin/recipes",
     icon: "mdi:silverware-fork-knife",
   },
+  {
+    label: "Laporan",
+    to: "/admin/reports",
+    icon: "material-symbols:report-outline-rounded",
+  },
 ];
 
 export default function AdminLayout() {
