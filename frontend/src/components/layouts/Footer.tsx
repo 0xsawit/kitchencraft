@@ -1,7 +1,7 @@
 import Logo from "/kitchen-craft-logo.svg";
 import { Icon } from "@iconify/react";
 import IconPalestine from "../../assets/ic-support-palestine.svg";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const Footer = () => {
   return (

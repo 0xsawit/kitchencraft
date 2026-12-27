@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import BlankProfile from "../assets/blank_profile.webp";
 import Card from "../components/common/Card";
 import { api } from "../services/api";

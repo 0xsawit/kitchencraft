@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router";
 import { Icon } from "@iconify/react";
 import { toast } from "react-hot-toast";
 import Card from "../components/common/Card";

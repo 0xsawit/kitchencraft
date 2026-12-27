@@ -3,7 +3,7 @@ import { toast } from "react-hot-toast";
 import ImageForm from "../components/common/ImageForm";
 import BlankImage from "../assets/blank_profile.webp";
 import { Icon } from "@iconify/react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useUser } from "../context/userContext";
 import { api } from "../services/api";
 import type { UserResponse } from "../types/api";

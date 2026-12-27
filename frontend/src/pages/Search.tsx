@@ -1,7 +1,7 @@
 import { useState, useEffect, type ChangeEvent, type MouseEvent } from "react";
 import Card from "../components/common/Card";
 import { Icon } from "@iconify/react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import {
   Checkbox,
   Label,
@@ -14,7 +14,6 @@ import {
 } from "flowbite-react";
 import { toast } from "react-hot-toast";
 import { api } from "../services/api";
-import { useNavigate } from "react-router-dom";
 import { useAdditionalInfo } from "../context/additionalInfoContext";
 import InputWbtn from "../components/common/InputWbtn";
 import type { RecipesResponse } from "../types/api";

@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const KontakSaran = () => {
   const [saran, setSaran] = useState({ email: "", pesan: "" });

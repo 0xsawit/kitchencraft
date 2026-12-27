@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Icon } from "@iconify/react";
 import { Label, TextInput } from "flowbite-react";
 import { toast } from "react-hot-toast";

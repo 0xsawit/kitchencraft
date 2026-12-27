@@ -1,6 +1,6 @@
 import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-import { Link } from "react-scroll";
+import { useNavigate, useLocation } from "react-router";
+import { scrollToSection, useScrollSpy } from "../../hooks/useScrollSpy";
 import Logo from "/kitchen-craft-logo.svg";
 import RoundedButton from "../common/RoundedButton";
 import { Icon } from "@iconify/react";
@@ -19,6 +19,15 @@ import { Modal, ModalBody, ModalHeader } from "flowbite-react";
 import { api } from "../../services/api";
 import type { UserProfile, UserResponse } from "../../types/api";
 
+const NAV_SECTIONS = [
+  { id: "banner", label: "Beranda", offset: -150 },
+  { id: "popular", label: "Terpopuler", offset: -110 },
+  { id: "category", label: "Kategori", offset: -110 },
+  { id: "ingredients", label: "Bahan Makanan", offset: -120 },
+] as const;
+
+const NAV_SECTION_IDS = NAV_SECTIONS.map((section) => section.id);
+
 export default function Navbar() {
   const location = useLocation();
   const urlSearchParams = new URLSearchParams(location.search);
@@ -26,6 +35,7 @@ export default function Navbar() {
   const { isLogged } = useUser();
   const [searchFocus, setSearchFocus] = useState(false);
   const showNav = location.pathname === "/";
+  const activeSection = useScrollSpy(NAV_SECTION_IDS, showNav);
   const navigate = useNavigate();
 
   const handleSearch = (input: string) => {
@@ -44,7 +54,11 @@ export default function Navbar() {
 
   return (
     <header className="bg-bg fixed top-0 z-50 flex h-24 w-full items-center shadow-sm lg:justify-center lg:px-0">
-      <MenuBar toggled={toggleHamburger} toggle={setToggleHamburger} />
+      <MenuBar
+        toggled={toggleHamburger}
+        toggle={setToggleHamburger}
+        activeSection={activeSection}
+      />
       <div className="flex w-full min-w-[360px] items-center px-5 lg:mx-auto lg:max-w-[1080px] lg:justify-center lg:px-0">
         {/* Hamburger */}
         <div className="z-20 mr-2 -translate-x-2 lg:hidden">
@@ -73,46 +87,16 @@ export default function Navbar() {
           <nav
             className={`text-primary mx-14 hidden gap-8 font-semibold ${searchFocus ? "lg:hidden" : "lg:flex"}`}
           >
-            <Link
-              activeClass="text-accent-2"
-              to="banner"
-              spy={true}
-              smooth={true}
-              offset={-150}
-              className="cursor-pointer"
-            >
-              Beranda
-            </Link>
-            <Link
-              activeClass="text-accent-2"
-              to="popular"
-              spy={true}
-              smooth={true}
-              offset={-110}
-              className="cursor-pointer"
-            >
-              Terpopuler
-            </Link>
-            <Link
-              activeClass="text-accent-2"
-              to="category"
-              spy={true}
-              smooth={true}
-              offset={-110}
-              className="cursor-pointer"
-            >
-              Kategori
-            </Link>
-            <Link
-              activeClass="text-accent-2"
-              to="ingredients"
-              spy={true}
-              smooth={true}
-              offset={-120}
-              className="cursor-pointer whitespace-nowrap"
-            >
-              Bahan Makanan
-            </Link>
+            {NAV_SECTIONS.map((section) => (
+              <button
+                key={section.id}
+                type="button"
+                onClick={() => scrollToSection(section.id, section.offset)}
+                className={`cursor-pointer whitespace-nowrap ${activeSection === section.id ? "text-accent-2" : ""}`}
+              >
+                {section.label}
+              </button>
+            ))}
           </nav>
         ) : (
           <div
@@ -360,9 +344,11 @@ function Profile() {
 function MenuBar({
   toggled,
   toggle,
+  activeSection,
 }: {
   toggled: boolean;
   toggle: Dispatch<SetStateAction<boolean>>;
+  activeSection: string;
 }) {
   const navigate = useNavigate();
   const showNav = useLocation().pathname === "/";
@@ -389,64 +375,29 @@ function MenuBar({
       <hr />
       {showNav && (
         <nav
-          className={`mx-7 mt-4 flex flex-col gap-6 ${!toggled ? "hidden" : ""}`}
+          className={`mx-7 mt-4 flex flex-col items-start gap-6 ${!toggled ? "hidden" : ""}`}
         >
-          <Link
-            activeClass="text-accent-2"
-            to="banner"
-            spy={true}
-            smooth={true}
-            offset={-150}
-            className="cursor-pointer"
-            onClick={() => toggle(false)}
-          >
-            Beranda
-          </Link>
-          <Link
-            activeClass="text-accent-2"
-            to="popular"
-            spy={true}
-            smooth={true}
-            offset={-110}
-            className="cursor-pointer"
-            onClick={() => toggle(false)}
-          >
-            Terpopuler
-          </Link>
-          <Link
-            activeClass="text-accent-2"
-            to="category"
-            spy={true}
-            smooth={true}
-            offset={-110}
-            className="cursor-pointer"
-            onClick={() => toggle(false)}
-          >
-            Kategori
-          </Link>
-          <Link
-            activeClass="text-accent-2"
-            to="ingredients"
-            spy={true}
-            smooth={true}
-            offset={-120}
-            className="cursor-pointer"
-            onClick={() => toggle(false)}
-          >
-            Bahan Makanan
-          </Link>
+          {NAV_SECTIONS.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              className={`cursor-pointer ${activeSection === section.id ? "text-accent-2" : ""}`}
+              onClick={() => {
+                toggle(false);
+                scrollToSection(section.id, section.offset);
+              }}
+            >
+              {section.label}
+            </button>
+          ))}
         </nav>
       )}
       {!showNav && (
         <nav
-          className={`mx-7 mt-4 flex flex-col gap-6 ${!toggled ? "hidden" : ""}`}
+          className={`mx-7 mt-4 flex flex-col items-start gap-6 ${!toggled ? "hidden" : ""}`}
         >
-          <Link
-            activeClass="text-accent-2"
-            to="banner"
-            spy={true}
-            smooth={true}
-            offset={-150}
+          <button
+            type="button"
             className="cursor-pointer"
             onClick={() => {
               toggle(false);
@@ -454,7 +405,7 @@ function MenuBar({
             }}
           >
             Beranda
-          </Link>
+          </button>
         </nav>
       )}
       <div

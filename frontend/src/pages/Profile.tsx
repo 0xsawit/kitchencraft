@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router";
 import { useUser } from "../context/userContext";
 import { api } from "../services/api";
 import { Icon } from "@iconify/react";

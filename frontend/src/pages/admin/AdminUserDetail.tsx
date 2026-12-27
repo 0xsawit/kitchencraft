@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router";
 import { Icon } from "@iconify/react";
 import { toast } from "react-hot-toast";
 import BlankProfile from "../../assets/blank_profile.webp";

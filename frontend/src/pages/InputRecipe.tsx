@@ -9,7 +9,7 @@ import {
   ModalFooter,
   ModalHeader,
 } from "flowbite-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useAdditionalInfo } from "../context/additionalInfoContext";
 
 import InputForm from "../components/common/InputForm";
