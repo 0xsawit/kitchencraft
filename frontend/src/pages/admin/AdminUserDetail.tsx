@@ -8,7 +8,7 @@ import RoundedButton from "../../components/common/RoundedButton";
 import { deleteAdminUser, getAdminUserById } from "../../services/adminApi";
 import { getErrorMessage } from "../../services/api";
 import type { AdminUser } from "../../types/api";
-import { formatAdminDate } from "../../utils/adminFormat";
+import { formatDate } from "../../utils/format";
 
 export default function AdminUserDetail() {
   const { id } = useParams();
@@ -108,7 +108,7 @@ export default function AdminUserDetail() {
                   @{user.username}
                 </p>
                 <p className="mt-1 text-xs text-gray-400">
-                  Bergabung {formatAdminDate(user.createdAt)}
+                  Bergabung {formatDate(user.createdAt)}
                 </p>
               </div>
             </div>

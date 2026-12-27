@@ -5,6 +5,7 @@ import { UserContextProvider } from "./context/userContext";
 import { AdditionalInfoProvider } from "./context/additionalInfoContext";
 
 // Pages & Components
+import ProtectedRoute from "./components/common/ProtectedRoute";
 import Footer from "./components/layouts/Footer";
 import Navbar from "./components/layouts/Navbar";
 const About = lazy(() => import("./pages/About"));
@@ -46,13 +47,15 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<Search />} />
             <Route path="/recipe/:id" element={<Recipe />} />
-            <Route path="/recipe/input" element={<InputRecipe />} />
-            <Route path="/recipe/edit/:idRecipe" element={<EditRecipe />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/recipe/input" element={<InputRecipe />} />
+              <Route path="/recipe/edit/:idRecipe" element={<EditRecipe />} />
+              <Route path="/profile/edit" element={<EditProfile />} />
+            </Route>
             <Route path="/about" element={<About />} />
             <Route path="/about/privasi" element={<Privasi />} />
             <Route path="/about/kontak-saran" element={<KontakSaran />} />
             <Route path="/user/:username" element={<User />} />
-            <Route path="/profile/edit" element={<EditProfile />} />
             <Route path="/profile/:username" element={<Profile />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<AdminRoute />}>

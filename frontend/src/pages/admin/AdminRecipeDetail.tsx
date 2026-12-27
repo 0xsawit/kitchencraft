@@ -9,9 +9,9 @@ import { getErrorMessage } from "../../services/api";
 import type { AdminRecipe, Nutrition } from "../../types/api";
 import {
   extractYouTubeId,
-  formatAdminDate,
+  formatDate,
   formatRecipeTime,
-} from "../../utils/adminFormat";
+} from "../../utils/format";
 
 export default function AdminRecipeDetail() {
   const { id } = useParams();
@@ -147,7 +147,7 @@ export default function AdminRecipeDetail() {
                   {formatRecipeTime(recipe.totalTime)}
                 </span>
               )}
-              <span>Dibuat {formatAdminDate(recipe.createdAt)}</span>
+              <span>Dibuat {formatDate(recipe.createdAt)}</span>
             </div>
 
             <h1 className="text-primary text-2xl font-bold sm:text-3xl">

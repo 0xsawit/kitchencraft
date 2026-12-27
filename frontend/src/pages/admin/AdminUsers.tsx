@@ -9,7 +9,7 @@ import RoundedButton from "../../components/common/RoundedButton";
 import { deleteAdminUser, getAdminUsers } from "../../services/adminApi";
 import { getErrorMessage } from "../../services/api";
 import type { AdminUser } from "../../types/api";
-import { formatAdminDate } from "../../utils/adminFormat";
+import { formatDate } from "../../utils/format";
 
 export default function AdminUsers() {
   const [users, setUsers] = useState<AdminUser[]>([]);
@@ -183,7 +183,7 @@ export default function AdminUsers() {
                         {item.email}
                       </td>
                       <td className="px-5 py-3.5 whitespace-nowrap text-gray-500">
-                        {formatAdminDate(item.createdAt)}
+                        {formatDate(item.createdAt)}
                       </td>
                       <td className="px-5 py-3.5">
                         <div className="flex items-center justify-end gap-2">

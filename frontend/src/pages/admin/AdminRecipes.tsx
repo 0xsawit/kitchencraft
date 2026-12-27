@@ -8,7 +8,7 @@ import RoundedButton from "../../components/common/RoundedButton";
 import { deleteAdminRecipe, getAdminRecipes } from "../../services/adminApi";
 import { getErrorMessage } from "../../services/api";
 import type { AdminRecipe } from "../../types/api";
-import { formatRecipeTime } from "../../utils/adminFormat";
+import { formatRecipeTime } from "../../utils/format";
 
 export default function AdminRecipes() {
   const [recipes, setRecipes] = useState<AdminRecipe[]>([]);

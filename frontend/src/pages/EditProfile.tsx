@@ -7,6 +7,7 @@ import {
 } from "react";
 import { toast } from "react-hot-toast";
 import ImageForm from "../components/common/ImageForm";
+import LoadingOverlay from "../components/common/LoadingOverlay";
 import BlankImage from "../assets/blank_profile.webp";
 import { Icon } from "@iconify/react";
 import { useNavigate } from "react-router";
@@ -103,14 +104,7 @@ const EditProfile = () => {
 
   return (
     <>
-      {loading && (
-        <div className="bg-primary/50 fixed top-1/2 left-1/2 z-50 flex h-svh w-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-          <div className="bg-bg flex h-40 w-40 flex-col items-center justify-center gap-2 rounded-sm font-medium">
-            <Icon icon="svg-spinners:180-ring-with-bg" width={40} />
-            <h1>Loading...</h1>
-          </div>
-        </div>
-      )}
+      {loading && <LoadingOverlay />}
       <main className="mx-auto max-w-[720px] px-4 pb-10">
         <header className="flex h-16 w-full items-center justify-between">
           <button

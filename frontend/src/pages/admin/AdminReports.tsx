@@ -8,7 +8,7 @@ import RoundedButton from "../../components/common/RoundedButton";
 import { deleteAdminRecipe, getAdminReports } from "../../services/adminApi";
 import { getErrorMessage } from "../../services/api";
 import type { AdminReport } from "../../types/api";
-import { formatAdminDate } from "../../utils/adminFormat";
+import { formatDate } from "../../utils/format";
 
 type StatusFilter = "all" | AdminReport["status"];
 
@@ -276,7 +276,7 @@ export default function AdminReports() {
                           </span>
                         </td>
                         <td className="px-5 py-3.5 whitespace-nowrap text-gray-500">
-                          {formatAdminDate(report.createdAt)}
+                          {formatDate(report.createdAt)}
                         </td>
                         <td className="px-5 py-3.5 whitespace-nowrap">
                           <div className="flex items-center justify-end gap-2">
