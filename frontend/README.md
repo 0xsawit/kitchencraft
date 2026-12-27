@@ -20,6 +20,8 @@ bun run dev
 - `bun run typecheck` — memeriksa tipe TypeScript tanpa menghasilkan file.
 - `bun run lint` — menjalankan ESLint dengan toleransi nol terhadap warning.
 - `bun run format:check` — memeriksa format source dan konfigurasi.
+- `bun run test` — menjalankan unit test dengan Vitest.
+- `bun run check` — menjalankan `typecheck`, `lint`, `format:check`, `test`, dan `build`.
 - `bun run build` — membuat production build di `dist/`.
 - `bun run preview` — melihat production build secara lokal.
 
