@@ -13,14 +13,14 @@ export function useDragScroll(ref: RefObject<HTMLElement | null>) {
     if (!element || event.button !== 0) return;
     isDraggingRef.current = true;
     didDragRef.current = false;
-    startXRef.current = event.pageX;
+    startXRef.current = event.clientX;
     startScrollLeftRef.current = element.scrollLeft;
   };
 
   const onMouseMove = (event: MouseEvent<HTMLElement>) => {
     const element = ref.current;
     if (!element || !isDraggingRef.current) return;
-    const deltaX = event.pageX - startXRef.current;
+    const deltaX = event.clientX - startXRef.current;
     if (Math.abs(deltaX) > DRAG_THRESHOLD_PX) {
       didDragRef.current = true;
       event.preventDefault();
