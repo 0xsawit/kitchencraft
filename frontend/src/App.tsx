@@ -22,6 +22,8 @@ const User = lazy(() => import("./pages/User"));
 const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
 const AdminRoute = lazy(() => import("./components/admin/AdminRoute"));
 const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
+const AdminUsers = lazy(() => import("./pages/admin/AdminUsers"));
+const AdminUserDetail = lazy(() => import("./pages/admin/AdminUserDetail"));
 
 function App() {
   const { pathname } = useLocation();
@@ -52,14 +54,8 @@ function App() {
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<AdminRoute />}>
               <Route element={<AdminLayout />}>
-                <Route
-                  index
-                  element={
-                    <div className="text-primary text-sm">
-                      Memuat panel admin...
-                    </div>
-                  }
-                />
+                <Route index element={<AdminUsers />} />
+                <Route path="users/:id" element={<AdminUserDetail />} />
               </Route>
             </Route>
             <Route path="*" element={<NotFound />} />
