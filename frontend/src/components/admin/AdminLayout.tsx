@@ -23,6 +23,11 @@ const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     icon: "heroicons:users-20-solid",
     end: true,
   },
+  {
+    label: "Resep",
+    to: "/admin/recipes",
+    icon: "mdi:silverware-fork-knife",
+  },
 ];
 
 export default function AdminLayout() {

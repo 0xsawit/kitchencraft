@@ -24,6 +24,8 @@ const AdminRoute = lazy(() => import("./components/admin/AdminRoute"));
 const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
 const AdminUsers = lazy(() => import("./pages/admin/AdminUsers"));
 const AdminUserDetail = lazy(() => import("./pages/admin/AdminUserDetail"));
+const AdminRecipes = lazy(() => import("./pages/admin/AdminRecipes"));
+const AdminRecipeDetail = lazy(() => import("./pages/admin/AdminRecipeDetail"));
 
 function App() {
   const { pathname } = useLocation();
@@ -56,6 +58,8 @@ function App() {
               <Route element={<AdminLayout />}>
                 <Route index element={<AdminUsers />} />
                 <Route path="users/:id" element={<AdminUserDetail />} />
+                <Route path="recipes" element={<AdminRecipes />} />
+                <Route path="recipes/:id" element={<AdminRecipeDetail />} />
               </Route>
             </Route>
             <Route path="*" element={<NotFound />} />
