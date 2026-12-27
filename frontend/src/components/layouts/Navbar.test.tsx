@@ -5,6 +5,10 @@ import { AdditionalInfoContext } from "../../context/additionalInfoContext";
 import { UserContext } from "../../context/userContext";
 import Navbar from "./Navbar";
 
+vi.mock("@iconify/react", () => ({
+  Icon: ({ icon }: { icon: string }) => <span data-icon={icon} />,
+}));
+
 function renderNavbar() {
   return render(
     <UserContext.Provider

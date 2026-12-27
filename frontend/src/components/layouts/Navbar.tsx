@@ -210,10 +210,7 @@ function ProfileTrigger() {
   const isAdmin = user?.role === "admin";
 
   useEffect(() => {
-    if (!user || user.role === "admin") {
-      setProfile(null);
-      return;
-    }
+    if (!user || user.role === "admin") return;
 
     let cancelled = false;
     const getUser = async () => {
@@ -231,6 +228,8 @@ function ProfileTrigger() {
     };
   }, [user]);
 
+  const activeProfile = user && user.role !== "admin" ? profile : null;
+
   return (
     <div className="flex w-fit min-w-fit cursor-pointer items-center gap-1 lg:ml-3">
       {isAdmin ? (
@@ -244,7 +243,7 @@ function ProfileTrigger() {
         </button>
       ) : (
         <img
-          src={profile?.image || BlankProfile}
+          src={activeProfile?.image || BlankProfile}
           alt="Profile"
           className="aspect-square w-10 rounded-full bg-slate-300 object-cover sm:w-11"
           onClick={() => setToggle(!toggle)}

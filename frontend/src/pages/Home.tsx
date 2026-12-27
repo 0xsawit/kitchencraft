@@ -1,21 +1,22 @@
-import { useEffect, useState, useRef } from "react";
-import Card from "../components/common/Card";
-import CategoryCard from "../components/common/CategoryCard";
-import { useDragScroll } from "../hooks/useDragScroll";
-import { api } from "../services/api";
-import RoundedButton from "../components/common/RoundedButton";
-import { useAdditionalInfo } from "../context/additionalInfoContext";
-import { useNavigate, useLocation } from "react-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
+import { useLocation, useNavigate } from "react-router";
+import Banner1 from "../assets/banner/10.png";
+import Banner2 from "../assets/banner/11.png";
+import Banner6 from "../assets/banner/2.png";
+import Banner5 from "../assets/banner/3.png";
+import Banner4 from "../assets/banner/4.png";
+import Banner3 from "../assets/banner/5.png";
 import BannerCarousel, {
   type BannerItem,
 } from "../components/common/BannerCarousel";
-import Banner1 from "../assets/banner/10.png";
-import Banner2 from "../assets/banner/11.png";
-import Banner3 from "../assets/banner/5.png";
-import Banner4 from "../assets/banner/4.png";
-import Banner5 from "../assets/banner/3.png";
-import Banner6 from "../assets/banner/2.png";
+import CategoryCard from "../components/common/CategoryCard";
+import RecipeGrid from "../components/common/RecipeGrid";
+import RoundedButton from "../components/common/RoundedButton";
+import SectionError from "../components/common/SectionError";
+import { useAdditionalInfo } from "../context/additionalInfoContext";
+import { useDragScroll } from "../hooks/useDragScroll";
+import { api } from "../services/api";
 import type { Recipe, RecipesResponse } from "../types/api";
 
 const HOME_BANNERS: BannerItem[] = [
@@ -32,26 +33,22 @@ export default function Home() {
 
   return (
     <main className="mx-auto my-24 w-full max-w-[1080px] min-w-[360px] px-5 py-1 lg:mx-auto lg:px-0">
-      {/* Banner */}
       <section id="banner" className="mx-auto my-6 w-full overflow-hidden">
         <BannerCarousel banners={HOME_BANNERS} />
       </section>
 
-      {/* SECTION Terpopuler */}
       <section id="popular">
-        <h1 className="mt-10 font-bold lg:text-lg">Resep Terpopuler</h1>
+        <h2 className="mt-10 font-bold lg:text-lg">Resep Terpopuler</h2>
         <PopularSection />
       </section>
 
-      {/* SECTION Kategori */}
       <section id="category">
-        <h1 className="mt-10 font-bold lg:text-lg">Berdasarkan Kategori</h1>
+        <h2 className="mt-10 font-bold lg:text-lg">Berdasarkan Kategori</h2>
         <CategorySection />
       </section>
 
-      {/* SECTION Untuk Kamu */}
       <section id="for-you">
-        <h1 className="mt-10 font-bold lg:text-lg">Untuk Kamu</h1>
+        <h2 className="mt-10 font-bold lg:text-lg">Untuk Kamu</h2>
         <ForYouSection />
         <div className="flex w-full justify-center">
           <RoundedButton
@@ -63,12 +60,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION Berdasarkan Bahan */}
       <section id="ingredients">
-        <h1 className="mt-10 font-bold lg:text-lg">Berdasarkan Bahan</h1>
+        <h2 className="mt-10 font-bold lg:text-lg">Berdasarkan Bahan</h2>
         <BasedOnIngredients />
         <div className="flex w-full justify-center">
           <button
+            type="button"
             className="text-primary hover:text-primary/75 mx-auto mt-4 font-semibold underline transition-all active:scale-95"
             onClick={() => navigate("/search")}
           >
@@ -83,87 +80,59 @@ export default function Home() {
 function PopularSection() {
   const [popular, setPopular] = useState<Recipe[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<unknown>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const retry = useCallback(() => {
+    setLoading(true);
+    setError(null);
+    setReloadKey((count) => count + 1);
+  }, []);
 
   useEffect(() => {
-    const fetchPopular = async () => {
-      try {
-        setLoading(true);
-        const data = await api.get<RecipesResponse>(
-          "/recipes?popular=true&limit=4",
-        );
+    let cancelled = false;
+    api
+      .get<RecipesResponse>("/recipes?popular=true&limit=4")
+      .then((data) => {
+        if (cancelled) return;
         setPopular(data.recipes);
-      } catch (error) {
-        console.error(error);
-        setError(error);
+        setError(null);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        console.error(err);
+        setError("Gagal mengambil rekomendasi resep");
         toast.error("Gagal mengambil rekomendasi resep");
-      } finally {
-        setLoading(false);
-      }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
     };
+  }, [reloadKey]);
 
-    fetchPopular();
-  }, []);
-  if (loading || error)
-    return (
-      <div className="mx-auto mt-2 grid w-full grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
-        <Card isLoad />
-        <Card isLoad />
-        <Card isLoad />
-        <Card isLoad />
-      </div>
-    );
+  if (error) {
+    return <SectionError message={error} onRetry={retry} />;
+  }
 
-  return (
-    <div className="mx-auto mt-2 grid w-full grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
-      {popular.map((item) => (
-        <Card
-          key={item._id}
-          id={item._id}
-          title={item.title}
-          image={item.image}
-          time={item.totalTime}
-          likes={item.likeCount}
-          creatorName={item.author?.fullName}
-          creatorImage={item.author?.image}
-        />
-      ))}
-    </div>
-  );
+  return <RecipeGrid recipes={popular} loading={loading} skeletonCount={4} />;
 }
 
 function CategorySection() {
   const navigate = useNavigate();
-  const urlSearchParams = new URLSearchParams(useLocation().search);
+  const location = useLocation();
   const ref = useRef<HTMLDivElement>(null);
   const { events } = useDragScroll(ref);
   const { additionalInfo, loading } = useAdditionalInfo();
   const kategori = additionalInfo?.kategori ?? [];
 
   const handleClick = (title: string) => {
+    const urlSearchParams = new URLSearchParams(location.search);
     urlSearchParams.set("category", title);
     navigate(`/search?${urlSearchParams.toString()}`);
   };
-
-  if (loading) {
-    return (
-      <div
-        className="no-scrollbar mt-2 h-fit w-full overflow-x-scroll"
-        {...events}
-        ref={ref}
-      >
-        <div className="flex w-full gap-3 whitespace-nowrap">
-          <CategoryCard isLoad={true} />
-          <CategoryCard isLoad={true} />
-          <CategoryCard isLoad={true} />
-          <CategoryCard isLoad={true} />
-          <CategoryCard isLoad={true} />
-          <CategoryCard isLoad={true} />
-          <CategoryCard isLoad={true} />
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div
@@ -172,14 +141,18 @@ function CategorySection() {
       ref={ref}
     >
       <div className="flex w-full gap-3 whitespace-nowrap">
-        {kategori.map((item) => (
-          <CategoryCard
-            onClick={() => handleClick(item.title)}
-            key={item._id ?? item.title}
-            title={item.title}
-            image={item.image}
-          />
-        ))}
+        {loading
+          ? Array.from({ length: 7 }, (_, index) => (
+              <CategoryCard key={index} isLoad />
+            ))
+          : kategori.map((item) => (
+              <CategoryCard
+                onClick={() => handleClick(item.title)}
+                key={item._id ?? item.title}
+                title={item.title}
+                image={item.image}
+              />
+            ))}
       </div>
     </div>
   );
@@ -188,58 +161,46 @@ function CategorySection() {
 function ForYouSection() {
   const [forYou, setForYou] = useState<Recipe[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<unknown>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
-  useEffect(() => {
-    const fetchForYou = async () => {
-      try {
-        setLoading(true);
-        const data = await api.get<{ recipes: Recipe[] }>("/for-you");
-        setForYou(data.recipes);
-      } catch (error) {
-        console.error(error);
-        setError(error);
-        toast.error("Gagal mengambil rekomendasi untuk Anda");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchForYou();
+  const retry = useCallback(() => {
+    setLoading(true);
+    setError(null);
+    setReloadKey((count) => count + 1);
   }, []);
 
-  if (error || loading) {
-    return (
-      <div className="mx-auto mt-2 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
-        {/* Taruh kodingan section 'untuk kamu' disini */}
-        <Card isLoad />
-        <Card isLoad />
-        <Card isLoad />
-        <Card isLoad />
-        <Card isLoad />
-        <Card isLoad />
-        <Card isLoad />
-        <Card isLoad />
-      </div>
-    );
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .get<{ recipes: Recipe[] }>("/for-you")
+      .then((data) => {
+        if (cancelled) return;
+        setForYou(data.recipes);
+        setError(null);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        console.error(err);
+        setError("Gagal mengambil rekomendasi untuk Anda");
+        toast.error("Gagal mengambil rekomendasi untuk Anda");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
+
+  if (error) {
+    return <SectionError message={error} onRetry={retry} />;
   }
-  return (
-    <div className="mx-auto mt-2 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
-      {forYou.map((item) => (
-        <Card
-          key={item._id}
-          id={item._id}
-          title={item.title}
-          image={item.image}
-          time={item.totalTime}
-          likes={item.likeCount}
-          creatorName={item.author.fullName}
-          creatorImage={item.author.image}
-        />
-      ))}
-    </div>
-  );
+
+  return <RecipeGrid recipes={forYou} loading={loading} skeletonCount={8} />;
 }
+
 function BasedOnIngredients() {
   const navigate = useNavigate();
   const { additionalInfo, loading } = useAdditionalInfo();
@@ -248,17 +209,15 @@ function BasedOnIngredients() {
   if (loading) {
     return (
       <div className="mx-auto mt-2 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
-        <RoundedButton btnStroke />
-        <RoundedButton btnStroke />
-        <RoundedButton btnStroke />
-        <RoundedButton btnStroke />
+        {Array.from({ length: 4 }, (_, index) => (
+          <RoundedButton key={index} btnStroke />
+        ))}
       </div>
     );
   }
 
   return (
     <div className="mt-3 flex w-full flex-wrap justify-center gap-2">
-      {/* Taruh kodingan section 'berdasarkan bahan' disini */}
       {bahan.slice(0, 28).map((item) => (
         <RoundedButton
           btnStroke
